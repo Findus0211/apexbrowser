@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Browser | Fast, Private, and Fully Customizable Desktop Browser</title>
+  <meta name="description" content="Download Apex Browser for Windows. Experience lightning-fast browsing, built-in incognito workspaces, desktop screenshot capture, and custom user accent themes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables & Theme Setup */
+    :root {
+      --bg: hsl(222, 47%, 6%);
+      --bg-card: rgba(13, 20, 38, 0.45);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: hsl(210, 40%, 98%);
+      --text-muted: hsl(215, 20%, 65%);
+      --text-dark: hsl(215, 20%, 45%);
+      
+      /* Active Accent Variables (Interactively Changed) */
+      --accent-color: hsl(270, 85%, 60%);
+      --accent-glow: hsla(270, 85%, 60%, 0.3);
+      --accent-secondary: hsl(180, 100%, 50%);
+      
+      --purple: hsl(270, 85%, 60%);
+      --cyan: hsl(180, 100%, 50%);
+      --green: hsl(142, 70%, 50%);
+      --red: hsl(350, 80%, 55%);
+      --yellow: hsl(45, 95%, 50%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(120, 50, 250, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.06) 0%, transparent 50%);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Nav */
+    header {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 12, 28, 0.7);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      fill: var(--accent-color);
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-nav-download {
+      background: linear-gradient(135deg, var(--accent-color), hsla(270, 85%, 50%, 0.9));
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transition: all 0.3s ease !important;
+    }
+
+    .btn-nav-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px var(--accent-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .badge span {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-secondary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-secondary);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-color) 70%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 36px auto;
+    }
+
+    .cta-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-color), hsla(270, 85%, 50%, 0.9));
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 30px var(--accent-glow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 35px var(--accent-color);
+    }
+
+    .btn-primary svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--text-muted);
+    }
+
+    .download-meta {
+      font-size: 12px;
+      color: var(--text-dark);
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    /* Key Features Grid */
+    .features {
+      padding: 80px 0;
+      background: linear-gradient(to bottom, transparent, rgba(13, 20, 38, 0.3), transparent);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 50px auto;
+      font-size: 15px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .feature-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+      filter: drop-shadow(0 0 4px var(--accent-glow));
+    }
+
+    .feature-icon-wrapper svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Installation Steps Section */
+    .install-section {
+      padding: 80px 0;
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .step-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .step-num {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .step-card h4 {
+      font-size: 18px;
+      margin: 15px 0 10px 0;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Specifications Section */
+    .specs-section {
+      padding: 60px 0 100px 0;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .specs-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .specs-table td:first-child {
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 40%;
+    }
+
+    .specs-table td:last-child {
+      color: var(--text-primary);
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech-badge {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: #050814;
+      padding: 40px 0;
+      font-size: 13px;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(0, 240, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 240, 255, 0);
+      }
+    }
+
+    /* Responsiveness */
+    @media (max-width: 900px) {
+      .hero-title {
+        font-size: 42px;
+      }
+      .specs-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .nav-links {
+        display: none; /* simple stack or hide for single page download */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 32px;
+      }
+      .btn-primary {
+        padding: 12px 24px;
+        font-size: 16px;
+        width: 100%;
+        justify-content: center;
+      }
+      .download-meta {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+      }
+    }
+
+    /* Download Modal Styles */
+    .download-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 6, 15, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .download-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .download-modal-card {
+      background: hsl(223, 35%, 8%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 50px var(--accent-glow);
+      position: relative;
+      transform: translateY(30px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .download-modal-overlay.active .download-modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 24px;
+      transition: color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-icon-glow {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .modal-icon-glow svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .download-modal-card h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff, var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .download-modal-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .loader-bar-wrapper {
+      background: rgba(255,255,255,0.05);
+      border-radius: 99px;
+      height: 6px;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+      border-radius: 99px;
+      transition: width 1.5s ease-out;
+    }
+
+    .modal-steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dark);
+      text-align: left;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    .modal-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .modal-step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .modal-step-bullet {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-manual-download {
+      color: var(--accent-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <!-- Premium Apex Logo Svg -->
+          <path d="M12 2L2 22h4l6-12 6 12h4L12 2zm0 6l-3.5 7h7L12 8z"/>
+        </svg>
+        Apex
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Instructions</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#" class="btn-nav-download" onclick="startDownloadFlow(event, 'https://github.com/Findus0211/apexbrowser/releases/download/Download/ApexBrowser.Setup.1.0.0.exe')">Download Free</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span></span> Release v1.0.0 is live!
+      </div>
+      <h1 class="hero-title">Elevate Your Browsing.</h1>
+      <p class="hero-subtitle">
+        Apex Browser is a blazing-fast, secure desktop browser built with Electron and Chromium. Designed with complete customizability, temporal privacy partitions, and high-fidelity page captures.
+      </p>
+
+      <div class="cta-container">
+        <a href="#" class="btn-primary" onclick="startDownloadFlow(event, 'https://github.com/Findus0211/apexbrowser/releases/download/Download/ApexBrowser.Setup.1.0.0.exe')">
+          <!-- Download SVG Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download for Windows 10 / 11
+        </a>
+        
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="#" class="btn-secondary" onclick="startDownloadFlow(event, 'https://github.com/Findus0211/apexbrowser/releases/download/Download/ApexBrowser.1.0.0.exe')">
+            Standalone Executable (.exe)
+          </a>
+        </div>
+      </div>
+
+      <div class="download-meta">
+        <span>File size: ~85.4 MB</span>
+        <span>•</span>
+        <span>Architecture: Windows 64-bit (x64)</span>
+        <span>•</span>
+        <span>Licence: Open Source</span>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Key Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Built for Power Users</h2>
+      <p class="section-subtitle">A minimal profile packing high-performance attributes under the hood.</p>
+      
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Modern Multi-Tab Architecture</h3>
+          <p>Instantly launch, switch, and close lightweight browsing tabs. Responsive performance powered by a clean Chromium multi-process layout.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper" style="color: #c084fc;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Incognito Workspaces</h3>
+          <p>Create private partitions with absolute ease. Cookies, sessions, and history remain strictly isolated from your persistent workspace.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper" style="color: var(--accent-secondary);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <h3>One-Click Screenshot Tool</h3>
+          <p>Snap high-definition captures of web pages directly from the address bar. Saves clean PNG files to your desktop with instant workspace indicators.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper" style="color: var(--accent-color);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <h3>Custom Accent Personalization</h3>
+          <p>Style matches mood. Choose from a library of sleek UI accents directly in settings to dynamically theme your entire frame structure instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Installation -->
+  <section class="install-section" id="install">
+    <div class="container">
+      <h2 class="section-title">Quick Installation</h2>
+      <p class="section-subtitle">Get up and running with Apex in less than a minute.</p>
+      
+      <div class="install-steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Download</h4>
+          <p>Grab the installation bundle or the portable ZIP archive by clicking any of the download CTAs.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Extract or Run</h4>
+          <p>Double-click the setup executable (`.exe`) to install, or extract the ZIP directory into a chosen local folder.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Explore</h4>
+          <p>Launch the desktop client, customize your accent theme, and begin surfing with complete peace of mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Specifications -->
+  <section class="specs-section" id="specs">
+    <div class="container">
+      <h2 class="section-title">Specifications & Architecture</h2>
+      <p class="section-subtitle">Technical details powering the browser.</p>
+      
+      <div class="specs-grid">
+        <table class="specs-table">
+          <tr>
+            <td>Operating System</td>
+            <td>Windows 10 / 11 (64-bit)</td>
+          </tr>
+          <tr>
+            <td>Framework</td>
+            <td>Electron client wrapper</td>
+          </tr>
+          <tr>
+            <td>Engine</td>
+            <td>Chromium high-fidelity renderer</td>
+          </tr>
+          <tr>
+            <td>Installer Type</td>
+            <td>NSIS self-installing package</td>
+          </tr>
+          <tr>
+            <td>Current Version</td>
+            <td>v1.0.0 (Stable Release)</td>
+          </tr>
+        </table>
+
+        <div>
+          <h3 style="font-size: 20px; margin-bottom: 16px;">Modern Web Technologies</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
+            Apex leverages a lightweight core designed to prevent telemetry and background overhead. By running directly on chromium layout engines, it provides complete standards compatibility without complex layers.
+          </p>
+          <div class="tech-badges">
+            <div class="tech-badge">
+              <svg style="width: 16px; height: 16px; fill: #47848F;" viewBox="0 0 24 24"><path d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2M12 20A8 8 0 1 1 20 12A8 8 0 0 1 12 20M12 6A6 6 0 1 0 18 12A6 6 0 0 0 12 6Z"/></svg>
+              Chromium
+            </div>
+            <div class="tech-badge">
+              <svg style="width: 16px; height: 16px; fill: #9FEAF9;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+              Electron App
+            </div>
+            <div class="tech-badge">
+              <svg style="width: 16px; height: 16px; fill: #E36B2B;" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4l7.5 13h-15L12 6z"/></svg>
+              HTML5 / CSS3
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Instructions</a></li>
+        <li><a href="#specs">Specs</a></li>
+      </ul>
+      <p>&copy; 2026 Apex Browser. All rights reserved. Created with Electron &amp; Chromium.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Global theme variables
+    let currentAccent = 'purple';
+
+    // Modal Download Logic
+    function startDownloadFlow(e, fileUrl) {
+      if (e) e.preventDefault();
+      
+      const overlay = document.getElementById('download-modal');
+      const barFill = document.getElementById('loader-bar-fill');
+      const directLink = document.getElementById('manual-download-link');
+      
+      directLink.href = fileUrl;
+      overlay.classList.add('active');
+      
+      // Start progress bar animation
+      barFill.style.width = '0%';
+      setTimeout(() => {
+        barFill.style.width = '100%';
+      }, 50);
+
+      // Trigger actual file download in background after progress bar completes
+      setTimeout(() => {
+        const tempLink = document.createElement('a');
+        tempLink.href = fileUrl;
+        tempLink.setAttribute('download', '');
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }, 1500);
+    }
+
+    function closeDownloadModal() {
+      const overlay = document.getElementById('download-modal');
+      overlay.classList.remove('active');
+    }
+  </script>
+
+  <!-- Download Overlay Modal -->
+  <div class="download-modal-overlay" id="download-modal">
+    <div class="download-modal-card">
+      <button class="modal-close-btn" onclick="closeDownloadModal()">&times;</button>
+      
+      <div class="modal-icon-glow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </div>
+      
+      <h3>Starting your download</h3>
+      <p>Thank you for choosing Apex. If the download does not start automatically, please use the <a id="manual-download-link" href="#" class="btn-manual-download" download>direct link</a>.</p>
+      
+      <div class="loader-bar-wrapper">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+      
+      <div class="modal-steps-title">Installation Steps</div>
+      <div class="modal-steps">
+        <div class="modal-step-item">
+          <div class="modal-step-bullet">1</div>
+          <span><strong>Open:</strong> Launch the downloaded executable <code>ApexBrowser.Setup.1.0.0.exe</code> (or <code>ApexBrowser.1.0.0.exe</code>) from your downloads folder.</span>
+        </div>
+        <div class="modal-step-item">
+          <div class="modal-step-bullet">2</div>
+          <span><strong>SmartScreen:</strong> If Windows Defender flags it as unverified, click <em>More info</em> then <em>Run anyway</em>.</span>
+        </div>
+        <div class="modal-step-item">
+          <div class="modal-step-bullet">3</div>
+          <span><strong>Surf Securely:</strong> Enjoy customization, speeds, and total security control!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
